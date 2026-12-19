@@ -159,6 +159,6 @@ I used an AI coding assistant (**Antigravity / Gemini**) throughout this build a
 
 ---
 
-## Demo: _<add link to a 3–5 minute video recording here>_
+## Demo: https://drive.google.com/file/d/1Qq9Cqz5bo81UHkJLAwf5-EZkFO0vNUkB/view?usp=sharing
 
-*(Live interactive demo available immediately at https://council-invoice-guard.vercel.app — no login or API key needed.)*
+*(4 min 29 sec narrated walkthrough covering architecture, two-layer validation, all 5 scenarios, Approve → Duplicate & Fuzzy Duplicate checks, QA bugs caught & fixed, and next steps. Live interactive demo available at https://council-invoice-guard.vercel.app — no login or API key needed.)*
