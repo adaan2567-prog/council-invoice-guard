@@ -193,7 +193,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
+    <div className="flex min-h-screen flex-col overflow-x-hidden bg-slate-50">
       <Header
         samples={SAMPLE_INVOICES}
         activeSampleId={activeSample?.id ?? null}
@@ -249,7 +249,7 @@ export default function App() {
       {/* Main 2-column Split Workspace */}
       <main className="mx-auto grid w-full max-w-[1600px] flex-1 grid-cols-1 gap-5 px-4 py-5 sm:px-6 lg:grid-cols-12">
         {/* Left Panel — Original Document Preview */}
-        <div className="lg:col-span-6 lg:sticky lg:top-[76px] lg:self-start lg:max-h-[calc(100vh-100px)] flex flex-col">
+        <div className="min-w-0 lg:col-span-6 lg:sticky lg:top-[76px] lg:self-start lg:max-h-[calc(100vh-100px)] flex flex-col">
           <DocumentPreview
             activeSample={activeSample}
             uploadedFile={uploadedFile}
@@ -264,7 +264,7 @@ export default function App() {
         </div>
 
         {/* Right Panel — Verdict Banner + Editable Extracted Data */}
-        <div className="space-y-5 lg:col-span-6">
+        <div className="min-w-0 space-y-5 lg:col-span-6">
           <VerdictBanner validation={validation} />
           <InvoiceEditor
             invoice={invoice}
