@@ -26,7 +26,13 @@ export function ApiKeyModal({ isOpen, onClose, onKeyChanged }: ApiKeyModalProps)
     setKeyInput(saved.key);
     setStorageMode(saved.mode ?? 'session');
     setShowKey(false);
-  }, [isOpen]);
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') onClose();
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 

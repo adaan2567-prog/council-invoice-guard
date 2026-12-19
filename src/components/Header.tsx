@@ -88,7 +88,7 @@ export function Header({
 
             {menuOpen && (
               <div
-                className="absolute right-0 mt-2 w-80 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl sm:w-96"
+                className="absolute left-0 mt-2 w-[min(24rem,calc(100vw-2rem))] overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl sm:left-auto sm:right-0 sm:w-96"
                 role="listbox"
               >
                 <div className="border-b border-slate-100 bg-slate-50 px-3.5 py-2.5">
@@ -148,6 +148,7 @@ export function Header({
           <button
             type="button"
             onClick={onOpenHistory}
+            aria-label={`Processed History (${historyCount})`}
             className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:border-slate-400 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-900/10"
           >
             <History className="h-4 w-4 text-slate-500" />
@@ -161,6 +162,7 @@ export function Header({
           <button
             type="button"
             onClick={onOpenApiKey}
+            aria-label={hasKey ? `API Key Settings (connected via ${apiKeyInfo.source})` : 'API Key Settings (Demo Mode)'}
             className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium shadow-sm transition focus:outline-none focus:ring-2 focus:ring-slate-900/10 ${
               hasKey
                 ? 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'

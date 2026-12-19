@@ -528,13 +528,13 @@ export function InvoiceEditor({
                       Compared against Printed Subtotal
                     </p>
                   </div>
-                  <div className="text-right">
+                  <div className="shrink-0 text-right">
                     <p className="font-mono text-sm font-bold tabular-nums text-slate-900">
                       {formatCurrency(validation.computedLineSum, invoice.currency)}
                     </p>
                     {validation.computedLineSum !== null && invoice.subtotal !== null ? (
                       <span
-                        className={`mt-0.5 inline-block rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                        className={`mt-0.5 inline-block whitespace-nowrap rounded px-1.5 py-0.5 text-[10px] font-semibold ${
                           lineSumMismatch
                             ? 'bg-rose-100 text-rose-700'
                             : 'bg-emerald-100 text-emerald-700'
@@ -560,14 +560,14 @@ export function InvoiceEditor({
                       Compared against Printed Total
                     </p>
                   </div>
-                  <div className="text-right">
+                  <div className="shrink-0 text-right">
                     <p className="font-mono text-sm font-bold tabular-nums text-slate-900">
                       {formatCurrency(validation.computedGrandTotal, invoice.currency)}
                     </p>
                     {validation.computedGrandTotal !== null &&
                     invoice.totalAmount !== null ? (
                       <span
-                        className={`mt-0.5 inline-block rounded px-1.5 py-0.5 text-[10px] font-semibold ${
+                        className={`mt-0.5 inline-block whitespace-nowrap rounded px-1.5 py-0.5 text-[10px] font-semibold ${
                           grandTotalMismatch
                             ? 'bg-rose-100 text-rose-700'
                             : 'bg-emerald-100 text-emerald-700'
@@ -691,7 +691,7 @@ export function InvoiceEditor({
             <button
               type="button"
               onClick={handleApproveClick}
-              className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition ${
+              className={`inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition ${
                 confirmHoldApproval
                   ? 'bg-rose-700 hover:bg-rose-800'
                   : validation.verdict === 'GREEN'

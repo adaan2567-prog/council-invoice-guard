@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { History, RotateCcw, Search, Trash2, UploadCloud, X } from 'lucide-react';
 import { HistoricalInvoice } from '../types/invoice';
 import { formatCurrency } from '../utils/exportInvoice';
@@ -21,6 +21,15 @@ export function HistoryDrawer({
   onLoadForDuplicateTest,
 }: HistoryDrawerProps) {
   const [query, setQuery] = useState('');
+
+  useEffect(() => {
+    if (!isOpen) return;
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') onClose();
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
